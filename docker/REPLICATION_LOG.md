@@ -4,23 +4,23 @@ year: 2024
 repo: AISLAB-sustech__Acoustic-Scene-Mapping
 url: https://github.com/AISLAB-sustech/Acoustic-Scene-Mapping
 commit: 6622db0
-paper: I-ASM: Iterative Acoustic Scene Mapping for Enhanced Robot Auditory Perception in Complex Indoor Environments
+paper: "I-ASM: Iterative Acoustic Scene Mapping for Enhanced Robot Auditory Perception in Complex Indoor Environments"
 languages: MATLAB
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/patch_sources.sh, docker/run_demo.sh, docker/run_online.sh, docker/ssl_check.m, docker/shims/{wrapToPi,readmatrix,writematrix,gobjects,interp1q,trackOSPAMetric}.m
 base_image: ubuntu:24.04
-gpu_required: no
-data: bundled (exp_data: 2 source arrangements, 71+40 six-channel 48 kHz recordings, poses, maps, DoA tables, authors' 50-run OSPA tables; ~300 MB)
+gpu_required: "no"
+data: "bundled (exp_data: 2 source arrangements, 71+40 six-channel 48 kHz recordings, poses, maps, DoA tables, authors' 50-run OSPA tables; ~300 MB)"
 demo: ASM_offline.m (I-ASM particle filter / DBSCAN / implicit association) on both arrangements x {MVDR, GCC-PHAT} DoA tables, OSPA vs the authors' 50-run means; MBSS Locate SSL recomputing DoAs from 3 recordings per arrangement; optional ASM_online.m replay from raw audio
 run_command: docker build --progress=plain -t osrr/aislab-sustech__acoustic-scene-mapping:demo . && docker run --rm --name osrr_iasm -v $PWD/out:/out osrr/aislab-sustech__acoustic-scene-mapping:demo
 result: success
-result_detail: OSPA (1 run, seed 1) I/MVDR 0.207 m (paper 0.249), I/GCC-PHAT 0.332 (0.338), II/MVDR 0.161 (0.157), II/GCC-PHAT 0.255 (0.225); 10/12/10/9 sources detected of 10; SSL: GCC-PHAT DoAs identical to bundled tables, MVDR 43/48 within 2 deg; online replay (10 frames, from raw audio) 4 sources, loc 0.103 m
+result_detail: "OSPA (1 run, seed 1) I/MVDR 0.207 m (paper 0.249), I/GCC-PHAT 0.332 (0.338), II/MVDR 0.161 (0.157), II/GCC-PHAT 0.255 (0.225); 10/12/10/9 sources detected of 10; SSL: GCC-PHAT DoAs identical to bundled tables, MVDR 43/48 within 2 deg; online replay (10 frames, from raw audio) 4 sources, loc 0.103 m"
 fixes: Octave 8.4 + octave-statistics/io (+unzip for xlsx); Windows paths patched in run-time copies; arrangement == "I" -> strcmp (Octave char compare made arrangement II use arrangement I ground truth); trackOSPAMetric shim (OSPA + bundled munkres) incl. Octave's positional parsing of Name=value args; shims wrapToPi, readmatrix, writematrix, gobjects, interp1q; scatter 'b^' colour+marker split, "str"+num2str concat, InitialMagnification dropped; online endless loop bounded by ASM_MAXFILES
 image_size: 1.2 GB
 build_minutes: 3
 work_minutes: 150
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
