@@ -94,7 +94,8 @@ missing / 10, see notes). Mapping took 519 s in Octave.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2024/repos/AISLAB-sustech__Acoustic-Scene-Mapping
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/AISLAB-sustech__Acoustic-Scene-Mapping.git
+cd AISLAB-sustech__Acoustic-Scene-Mapping
 docker build --progress=plain -t osrr/aislab-sustech__acoustic-scene-mapping:demo .
 docker run --rm --name osrr_iasm -v $PWD/out:/out osrr/aislab-sustech__acoustic-scene-mapping:demo          # ~27 min
 docker run --rm --name osrr_iasm -e NRUNS=3 -e PAR=12 -e SSL_FILES=all -v $PWD/out:/out osrr/aislab-sustech__acoustic-scene-mapping:demo
